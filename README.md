@@ -1,51 +1,28 @@
-# AI Video Studio — v1.1
+# Irfan Creative v1.5 — AI Story Writer
 
-A responsive React + Vite workspace for planning AI videos in Chrome.
+Irfan Creative is a Flow-first AI film pre-production workspace. Version 1.5 adds an AI Story Writer backed by a private Node.js server and the OpenAI Responses API.
 
-## Included in v1.1
-- Storyboard scene list: add, edit, select, delete scenes
-- Prompt editor and per-scene duration
-- Visual style and aspect-ratio controls (9:16, 16:9, 1:1)
-- Character reference image preview (browser session only)
-- Project settings export to JSON
-- Provider selector: Kling AI, PixVerse, Google Veo, Runway, Luma, Pika, fal.ai, and Replicate
-- Provider-specific integration notes in the UI
-- GitHub Pages deployment workflow
+## Requirements
+- Node.js 20 or newer
+- An OpenAI API key with API billing enabled
 
 ## Run locally
-```bash
-npm install
-npm run dev
-```
-Open the local URL printed by Vite (usually http://localhost:5173).
+1. Extract this project.
+2. Open a terminal in this folder.
+3. Run `npm install`.
+4. Copy `.env.example` to `.env`.
+5. Put your key in `.env` as `OPENAI_API_KEY=...`. Never commit `.env` to GitHub.
+6. Run `npm run dev`.
+7. Open `http://localhost:5173/`.
 
-## Build
-```bash
-npm run build
-```
-The production site is generated in `dist/`.
+The dev command starts Vite and the private API server together. The API key is read only by `server.js`; it is never sent to the browser.
 
-## Deploy to GitHub Pages
-1. Create a GitHub repository named `ai-video-studio` and push this project.
-2. Open **Settings → Pages → Build and deployment**.
-3. Select **GitHub Actions**.
-4. The workflow in `.github/workflows/deploy.yml` builds and publishes the site on pushes to `main`.
+## Important deployment note
+GitHub Pages can host the static frontend only. It cannot run `server.js`. To use AI Story Writer online, deploy the Node server to a trusted backend host (for example Render, Railway, or another Node-compatible host), set `OPENAI_API_KEY` as a server-side secret there, and configure the frontend API URL/proxy for that deployment. Do not put API keys in frontend code, Vite `VITE_` variables, or a public GitHub repository.
 
-## Important: real video generation
-The provider selector is a frontend selection interface; it does not itself connect to provider APIs. Real generation requires a server-side adapter for each provider and valid credentials. Do not put provider API keys in browser code, `.env` files committed to GitHub, or GitHub Pages. Store secrets in a backend host's environment variables. GitHub Pages only hosts static frontend files and cannot run `/api/generate`.
+OpenAI API usage is billed separately from ChatGPT subscriptions. Check API billing and usage limits before testing.
 
-The current Generate button sends a JSON request to `POST /api/generate` (or `VITE_GENERATE_ENDPOINT` if configured). Implement that endpoint on a serverless/backend host and route requests based on the selected `engine`. Provider availability, model names, supported durations, image inputs, and pricing must be checked against each provider's current API documentation before implementing its adapter.
-
-Example request body:
-```json
-{
-  "project": "Project name",
-  "engine": "Kling AI",
-  "ratio": "9:16",
-  "style": "Sinematik realistis",
-  "referenceImageName": "optional-file-name.png",
-  "scenes": [{"id": 1, "title": "Pembuka", "prompt": "...", "duration": 6}]
-}
-```
-
-Note: image file bytes are not sent by the current frontend yet; only the selected filename is included. The next backend step must add secure image upload/storage and provider adapters.
+## Current scope
+- AI Story Writer: title options, logline, story bible, character profiles and image prompts, story structure, scene sequence outline, dialogue samples, cinematography, audio direction, continuity guide and production checklist.
+- Existing Studio storyboard workspace retained.
+- Google Flow remains a handoff destination; this version does not automatically render video inside Flow.
