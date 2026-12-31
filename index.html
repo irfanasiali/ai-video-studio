@@ -1,1 +1,42 @@
-<!doctype html><html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#0b1020"/><meta name="description" content="Irfan Creative - workspace kreatif untuk merancang video AI dengan Google Flow dan mesin AI alternatif."/><link rel="icon" type="image/webp" href="/irfan-creative-logo.webp"/><title>Irfan Creative</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Irfan Creative - workspace kreatif untuk mengembangkan cerita dan video AI." />
+
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Irfan Creative" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link rel="icon" type="image/webp" href="./irfan-creative-logo.webp" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <title>Irfan Creative</title>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="module" src="./src/main.jsx"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", {
+          scope: "./"
+        }).then(() => {
+          console.log("Irfan Creative siap dipasang!");
+        }).catch(error => {
+          console.error("Service Worker gagal:", error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
