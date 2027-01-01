@@ -7,7 +7,7 @@ dotenv.config();
 
 const app = express();
 
-// Izinkan website Irfan Creative mengakses backend Railway
+// Pengaturan CORS untuk Irfan Creative
 const allowedOrigins = [
   'https://irfaniasiali.github.io',
   'http://localhost:5173',
@@ -17,7 +17,9 @@ const allowedOrigins = [
 app.use((req, res, next) => {
   const origin = req.headers.origin;
 
-  if (allowedOrigins.includes(origin)) {
+  res.vary('Origin');
+
+  if (origin && allowedOrigins.includes(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
   }
 
@@ -30,6 +32,8 @@ app.use((req, res, next) => {
     'Access-Control-Allow-Headers',
     'Content-Type, Authorization'
   );
+
+  res.setHeader('Access-Control-Max-Age', '86400');
 
   if (req.method === 'OPTIONS') {
     return res.sendStatus(204);
