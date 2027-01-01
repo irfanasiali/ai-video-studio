@@ -9,7 +9,7 @@ const app = express();
 
 // Izinkan website Irfan Creative mengakses backend Railway
 const allowedOrigins = [
-  'https://irfaniasiali.github.io',
+  'https://irfanasiali.github.io',
   'http://localhost:5173',
   'http://127.0.0.1:5173'
 ];
